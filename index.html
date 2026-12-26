@@ -629,7 +629,7 @@ function rProp(){const B=$('#prB');const D=S.riv.propias;const E=eqDe(nuestroEq(
  if(!D||!E){B.innerHTML='<div class="empty">Todavía no hay actas cargadas. Pídeme «actualiza estadísticas propias» y las leo de la FFCV.</div>';return}
  const ms=D.partidos||[];const nmb=c=>D.nombres&&D.nombres[c]||c;const jug=(E.jug||[]).filter(p=>jidDeActa(p));const PJ=ms.length;
  const G=ms.filter(m=>m.gf>m.gc).length,Em=ms.filter(m=>m.gf===m.gc).length,Pd=PJ-G-Em,GF=ms.reduce((t,m)=>t+m.gf,0),GC=ms.reduce((t,m)=>t+m.gc,0);
- const L=S.riv.liga;const eq=L?(L.equipos||[]).slice().sort((a,b)=>(b.pts-a.pts)||((b.gf-b.gc)-(a.gf-a.gc))||(b.gf-a.gf)):[];const pos=eq.findIndex(e=>esFSB(e.nombre))+1;
+ const L=S.riv.liga;const eq=L?(L.equipos||[]).slice().sort((a,b)=>((a.pos&&b.pos)?a.pos-b.pos:0)||(b.pts-a.pts)||((b.gf-b.gc)-(a.gf-a.gc))||(b.gf-a.gf)):[];const pos=eq.findIndex(e=>esFSB(e.nombre))+1;
  const pc=(a,b)=>{const g=a.filter(m=>m.gf>m.gc).length,e=a.filter(m=>m.gf===m.gc).length;return {n:a.length,pts:g*3+e,g,e,p:a.length-g-e,gf:a.reduce((t,m)=>t+m.gf,0),gc:a.reduce((t,m)=>t+m.gc,0)}};const C=pc(ms.filter(m=>m.casa)),F=pc(ms.filter(m=>!m.casa));
  const aperc=jug.filter(p=>p.ta%5===4),roja=jug.filter(p=>{const h=histTok(p);const u=h[h.length-1]||'';return /r/.test(u.slice(1))});
  $('#prRef').textContent=`${D.fuente||'Actas FFCV'} hasta la J${D.hastaJornada||PJ} · actualizado el ${fmt(D.actualizado)}`;
@@ -708,7 +708,7 @@ const finde=f=>{const d=pd(f);const sab=new Date(d);sab.setDate(d.getDate()-((d.
 const esFSB=n=>/castell/i.test(n||'');
 function rRiv(){const L=S.riv.liga;const sel=$('#rvSel'),B=$('#rvB');
  if(!L||!(L.equipos||[]).length){sel.hidden=true;B.innerHTML=`<div class="empty">Todavía no hay datos de la liga. Pasa el enlace de la Federación (FFCV) de la categoría en el chat y se cargarán aquí la clasificación, los resultados de cada jornada y, si la página los tiene, las goleadoras.</div>`;return}
- sel.hidden=false;const eq=L.equipos.slice().sort((a,b)=>(b.pts-a.pts)||((b.gf-b.gc)-(a.gf-a.gc))||(b.gf-a.gf));const ps=L.partidos||[];
+ sel.hidden=false;const eq=L.equipos.slice().sort((a,b)=>((a.pos&&b.pos)?a.pos-b.pos:0)||(b.pts-a.pts)||((b.gf-b.gc)-(a.gf-a.gc))||(b.gf-a.gf));const ps=L.partidos||[];
  sel.innerHTML='<option value="">Clasificación</option>'+eq.map(e=>`<option value="${esc(e.nombre)}">${esc(e.nombre)}</option>`).join('');if(RVE&&!eq.some(e=>e.nombre===RVE))RVE='';sel.value=RVE;sel.onchange=()=>{RVE=sel.value;rRiv()};
  const jug=ps.filter(p=>p.gl!=null&&p.gv!=null);const prox=ps.filter(p=>p.gl==null&&(esFSB(p.local)||esFSB(p.visitante))).sort((a,b)=>String(a.fecha||a.jornada).localeCompare(String(b.fecha||b.jornada),undefined,{numeric:true}))[0];
  const res=(p,n)=>{const l=p.local===n;const f=l?p.gl:p.gv,c=l?p.gv:p.gl;return f>c?'G':f<c?'P':'E'};

@@ -2,6 +2,11 @@
 
 Todos los cambios de la plataforma, del más reciente al más antiguo. El detalle técnico está en [DOCUMENTACION.md](DOCUMENTACION.md).
 
+## 27/12/2026
+
+- **Femenino A · rivales de Tercera RFEF.** Cargados desde la FFCV (Tercera Federación Femenina, Grupo VI) hasta la jornada 13: clasificación oficial, calendario de las jornadas 14 a 26 con fecha, hora y campo, máximas goleadoras, plantillas y estadísticas de los 14 equipos (once probable, minutos, goles, tarjetas, sistema) y estadísticas propias del Castellón A. Se guardan en Firebase (`a_riv`), no en el repositorio.
+- **Clasificación con el orden oficial.** Si la clasificación trae la posición oficial (desempates por enfrentamiento directo), la web respeta ese orden.
+
 ## 26/12/2026
 
 - **Cantera · periodo por defecto.** La web abre en el periodo que toca rellenar: «Primer trimestre» de julio a enero, «Segundo trimestre» de febrero a abril e «Informe final» de mayo a junio. Se puede cambiar siempre en el desplegable.
